@@ -1,5 +1,16 @@
 # Gt
 
+## Reinos de Dawn
+
+Un simulador de construcción y defensa de reino en 2D, jugable desde el navegador.
+
+- Los aldeanos recorren el mapa y recolectan madera, comida y piedra automáticamente.
+- Explora la frontera, construye chozas, granjas, atalayas y canteras.
+- Recluta habitantes y resiste los ataques que llegan con el paso de los días.
+- Usa pausa y zoom para controlar tu vista del reino.
+
+Abre `index.html` en un navegador o sirve esta carpeta con cualquier servidor estático.
+
 <!-- omgithub:readme:start -->
 ## 🚀 Build, play, and remix with OMGithub
 

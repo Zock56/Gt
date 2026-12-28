@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reinos de Dawn — Frontera salvaje</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <a class="brand" href="#"><span class="brand-mark">♜</span><span><b>REINOS</b><small>DE DAWN</small></span></a>
+      <div class="realm-name"><span class="eyebrow">TU TERRITORIO</span><strong>Frontera salvaje</strong></div>
+      <div class="resources">
+        <div class="resource"><i class="res-icon wood">♣</i><span><b id="wood">120</b><small>MADERA</small></span></div>
+        <div class="resource"><i class="res-icon food">✦</i><span><b id="food">85</b><small>COMIDA</small></span></div>
+        <div class="resource"><i class="res-icon stone">⬟</i><span><b id="stone">40</b><small>PIEDRA</small></span></div>
+        <div class="resource"><i class="res-icon gold">◈</i><span><b id="gold">25</b><small>ORO</small></span></div>
+      </div>
+      <button class="icon-btn" id="soundBtn" title="Sonido">♫</button>
+      <button class="icon-btn" id="pauseBtn" title="Pausar">Ⅱ</button>
+    </header>
+
+    <section class="layout">
+      <aside class="left-rail">
+        <div class="rail-label">REINO</div>
+        <button class="rail-item active" title="Reino"><span>⌂</span></button>
+        <button class="rail-item" title="Habitantes" id="peopleNav"><span>♟</span><i>8</i></button>
+        <button class="rail-item" title="Defensas"><span>⚔</span></button>
+        <div class="rail-spacer"></div>
+        <button class="rail-item" title="Ayuda" id="helpBtn"><span>?</span></button>
+        <div class="avatar">A</div>
+      </aside>
+
+      <section class="world-panel">
+        <div class="world-head"><div><span class="eyebrow">DÍA <b id="day">1</b> · VERANO</span><h1>Tu reino, tu legado.</h1><p>Un nuevo amanecer en la frontera.</p></div><div class="weather"><span>☀</span><div><b>Despejado</b><small>18° · Viento suave</small></div></div></div>
+        <div class="game-frame">
+          <canvas id="world" aria-label="Mapa del reino"></canvas>
+          <div class="map-top"><div class="live-pill"><i></i> EN VIVO</div><span class="map-coords">FRONTERA NORTE&nbsp; · &nbsp;42° N</span><button id="centerBtn" class="map-icon" title="Centrar mapa">⊙</button></div>
+          <div class="map-bottom"><div class="map-legend"><span><i class="dot villager"></i>Aldeanos</span><span><i class="dot enemy"></i>Enemigos</span><span><i class="dot resource-dot"></i>Recursos</span></div><div class="zoom"><button id="zoomOut">−</button><span id="zoomLabel">100%</span><button id="zoomIn">+</button></div></div>
+          <div class="toast" id="toast"></div>
+          <div class="pause-overlay" id="pauseOverlay"><span>Ⅱ</span><b>PAUSADO</b><small>El reino espera tu regreso</small></div>
+        </div>
+        <div class="world-footer"><span><i class="status-dot"></i> Tus aldeanos trabajan por su cuenta</span><span>PRÓXIMA AMENAZA <b id="waveTimer">02:00</b></span></div>
+      </section>
+
+      <aside class="sidebar">
+        <section class="side-card realm-card"><div class="card-heading"><div><span class="eyebrow">RESUMEN DEL REINO</span><h2>Frontera salvaje</h2></div><span class="rank">I</span></div><div class="level-row"><span>Nivel del reino</span><b id="level">1</b></div><div class="xp-track"><i id="xpBar"></i></div><div class="xp-caption"><span id="xpText">0 / 100 XP</span><span>PRÓXIMO NIVEL</span></div><div class="stat-grid"><div><span>POBLACIÓN</span><b>♟ <span id="pop">8</span><small> / 20</small></b></div><div><span>FELICIDAD</span><b class="happy">☺ 82%</b></div></div></section>
+        <section class="side-card people-card"><div class="section-title"><h3>Tu gente</h3><button class="text-button" id="hireBtn">+ Reclutar</button></div><div class="people-list"><div class="person-row"><span class="person-avatar farmer">♟</span><span class="person-info"><b>Aldeanos</b><small id="workerCount">6 trabajando</small></span><span class="person-count" id="villagerCount">6</span></div><div class="person-row"><span class="person-avatar guard">⚔</span><span class="person-info"><b>Guardias</b><small>Patrullando el reino</small></span><span class="person-count" id="guardCount">2</span></div></div></section>
+        <section class="side-card build-card"><div class="section-title"><h3>Construir</h3><span class="build-hint">ELIGE UN EDIFICIO</span></div><div class="build-grid"><button class="build-option" data-build="cabin"><span class="building-icon cabin">⌂</span><span><b>Choza</b><small>50 ♣ · +2 casas</small></span><i>+</i></button><button class="build-option" data-build="farm"><span class="building-icon farm">♧</span><span><b>Granja</b><small>40 ♣ · +comida</small></span><i>+</i></button><button class="build-option" data-build="tower"><span class="building-icon tower">♜</span><span><b>Atalaya</b><small>70 ♣ 30 ⬟ · defensa</small></span><i>+</i></button><button class="build-option" data-build="mine"><span class="building-icon mine">⬟</span><span><b>Cantera</b><small>45 ♣ · +piedra</small></span><i>+</i></button></div></section>
+        <section class="side-card event-card"><div class="section-title"><h3>Actividad</h3><span class="live-dot"></span></div><div id="events" class="events"><div class="event"><span class="event-icon green">♣</span><span><b>Leñadores en marcha</b><small>Recolectando madera al norte</small></span><time>ahora</time></div><div class="event"><span class="event-icon blue">⌖</span><span><b>Exploradores listos</b><small>El bosque aguarda ser descubierto</small></span><time>1m</time></div><div class="event"><span class="event-icon gold">✧</span><span><b>El reino despierta</b><small>Tu aventura comienza hoy</small></span><time>1m</time></div></div></section>
+      </aside>
+    </section>
+    <footer class="bottom-bar"><span>✦ &nbsp;Un reino se construye día a día.</span><span>FRONTERA SALVAJE <b>·</b> TEMPORADA I</span></footer>
+    <div id="modal" class="modal hidden"><div class="modal-card"><button class="modal-close" id="closeModal">×</button><span class="modal-emblem">♜</span><h2>Cómo jugar</h2><p>Tus aldeanos recolectan recursos y construyen automáticamente. Mantén tus reservas y prepara defensas antes de cada ataque.</p><div class="help-line"><span>⌖ Explora</span><span>Descubre recursos ocultos</span></div><div class="help-line"><span>⌂ Construye</span><span>Selecciona y coloca edificios</span></div><div class="help-line"><span>⚔ Defiende</span><span>Recluta guardias y resiste oleadas</span></div><button class="primary-btn" id="gotIt">¡A gobernar!</button></div></div>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>

@@ -5,11 +5,34 @@
 Un simulador de construcción y defensa de reino en 2D, jugable desde el navegador.
 
 - Los aldeanos recorren el mapa y recolectan madera, comida y piedra automáticamente.
-- Explora la frontera, construye chozas, granjas, atalayas y canteras.
-- Recluta habitantes y resiste los ataques que llegan con el paso de los días.
-- Usa pausa y zoom para controlar tu vista del reino.
+- Selecciona un edificio y colócalo en un terreno libre. Los recursos se descuentan al colocarlo.
+- Las chozas añaden 4 plazas; las granjas producen comida y las canteras producen piedra y oro cada 8 segundos.
+- Recluta aldeanos y guardias. Las atalayas disparan dentro de su alcance y los guardias interceptan invasores.
+- Cada día dura 30 segundos: se consume comida y se reciben impuestos en oro. El hambre y los invasores reducen la integridad del reino.
+- Repara las defensas y resiste oleadas cada vez mayores. La partida termina cuando la integridad llega a cero.
+- Guardado automático local cada 15 segundos y después de construir, reclutar o reparar. Se recupera al volver a abrir el juego en el mismo navegador y dirección.
+- Usa pausa y zoom para controlar el mapa completo. El tiempo se detiene con la pestaña oculta o un diálogo abierto.
 
 Abre `index.html` en un navegador o sirve esta carpeta con cualquier servidor estático.
+
+### Controles
+
+- **Ratón o táctil:** pulsa aldeanos, recursos, edificios o enemigos para ver órdenes contextuales. Selecciona un edificio y pulsa el mapa para construir; cancelar no cuesta recursos.
+- **Teclado:** espacio para pausar; flechas y Enter para colocar el edificio seleccionado; Esc para cancelar.
+- **Guardar:** guarda inmediatamente. **Nuevo reino:** solicita confirmación antes de reemplazar la partida.
+- **♫:** activa o silencia los efectos de sonido.
+- **⛶:** activa la pantalla completa (o usa F11 en el navegador).
+
+### Desarrollo
+
+Sin dependencias de instalación ni compilación. `kingdom.js` contiene la simulación; `game.js`, el dibujo y los controles. `gameplay.css` amplía el diseño original de `style.css`.
+
+```sh
+python3 -m http.server 3002
+node --test tests/kingdom.test.js
+```
+
+Las pruebas cubren construcción, producción, población, pausa durante combates, defensas, derrota y recuperación de partidas.
 
 <!-- omgithub:readme:start -->
 ## 🚀 Build, play, and remix with OMGithub
